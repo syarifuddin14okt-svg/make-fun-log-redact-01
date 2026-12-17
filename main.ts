@@ -1,3 +1,4 @@
+// Redacts keys, emails and card numbers; latin1 keeps bytes 1:1.
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 
 // Email pass, exactly equivalent to
