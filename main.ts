@@ -1,4 +1,6 @@
 // Redacts keys, emails and card numbers; latin1 keeps bytes 1:1.
+// Clarity pass: pass order is keys, then emails, then cards, so a key
+// containing '@' or digits is masked whole before the later passes run.
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 
 // Email pass, exactly equivalent to
@@ -65,4 +67,5 @@ const text = readFileSync(inDir + '/' + name, 'latin1');
 const out = emailPass(
   text.replace(/[sp]k_[A-Za-z0-9_-]{12,}|mfk_[A-Za-z0-9_-]{12,}/g, '[KEY]')
 ).replace(/\b\d{4}[- ]?\d{4}[- ]?\d{4}[- ]?\d{4}\b/g, '[CARD]');
+// Output name mirrors the input name with .in swapped for .out.
 writeFileSync(outDir + '/' + name.replace(/\.in$/, '.out'), out, 'latin1');
