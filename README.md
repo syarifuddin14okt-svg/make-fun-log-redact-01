@@ -12,9 +12,14 @@ byte unchanged. Reads `/input/<id>.in`, writes `/output/<id>.out`.
   non-ASCII bytes are preserved exactly and remain non-word characters
   for the card pattern's `\b`, exactly as in the UTF-8 reading, while
   the string stays in V8's one-byte representation.
-- Three whole-text regex replacements in the brief's order, with
+- Key and card passes are whole-text regex replacements with
   equivalent but cheaper patterns: `[sp]k_|mfk_` for the key prefixes
   and the card groups unrolled instead of `(?:\d{4}[- ]?){3}`.
+- The email pass is a hand-written scanner anchored on `@` (via
+  `indexOf`), exactly equivalent to the brief's email regex --
+  maximal local/domain runs, rightmost usable dot, maximal letter
+  TLD, leftmost non-overlapping matches -- because the regex tries a
+  match at every word character and dominates the running time.
 
 ## Complexity
 
